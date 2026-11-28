@@ -279,6 +279,7 @@ body {
   .sobre-title { font-size: min(3.5rem, calc((100vw - 32px) / 8)); }
 }
 @media (max-width: 767px) {
-  .panel-hero-title { font-size: min(clamp(3.2rem, 1.2rem + 3vw, 3.6rem), calc((100vw - 32px) / 8.3)); }
+  /* 28/11: saiu a regra do .panel-hero-title, que existia só para "PLANEJAMENTO" caber.
+     Na reunião de 27/11 a Teresa e o Pedro voltaram a "Um Futuro Sustentável", que sempre coube. */
   .panel-content-orange-text-container h2.panel-content-orange-title { font-size: min(clamp(3.5rem, 7vw, 4.5rem), calc((100vw - 48px) / 7.2)); }
 }
