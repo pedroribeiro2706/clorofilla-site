@@ -1008,8 +1008,13 @@ document.addEventListener("DOMContentLoaded", async (event) => {
                 trigger: orangePanel,
                 containerAnimation: scrollHorizontal, // sua timeline de scroll horizontal
                 start: 'left 72%',  // Quando a seção começa a entrar na viewport
-                end: 'right 80%',   // Fim da animação (ajuste conforme quiser)
-                scrub: 3,             // Faz o movimento ser suave e atrelado ao scroll
+                // 28/11/2026: era 'right 80%', ponto que a rolagem nunca alcança (o painel para
+                // com a borda direita em 100% da tela). O título parava a ~97% do caminho, 12 a
+                // 17 px antes do lugar. Agora termina quando o painel para.
+                end: 'right right',
+                // 28/11/2026: era 3 (o título levava ~3 s para alcançar a rolagem; quem parava
+                // de rolar via o "C" ainda entrando por trás da foto). Aprovado pelo Pedro.
+                scrub: 1,
                 // markers: true,     // Habilite para debugar a animação
                 }
             });

@@ -273,7 +273,10 @@ body {
    dessa palavra medida em "letras do tamanho da fonte" (7 para CONSULTORIA, 8 para as outras). */
 @media (min-width: 992px) {
   .panel-content-white-text { font-size: 1.5rem; }
-  .panel-content-orange-text-container h2 { font-size: min(6rem, calc((50vw - 40px) / 7.1)); }
+  /* 28/11: era calc((50vw - 40px) / 7.1), justo demais. O espaço de verdade é a metade da tela
+     menos 80 px (2rem de cada lado do painel e 1rem à direita do título), e a palavra mede 6,95
+     letras com a fonte da Adobe e 7,23 sem ela. O 7,4 dá folga para as duas (foto da Teresa, 27/11). */
+  .panel-content-orange-text-container h2 { font-size: min(6rem, calc((50vw - 80px) / 7.4)); }
 }
 @media (max-width: 991px) {
   .sobre-title { font-size: min(3.5rem, calc((100vw - 32px) / 8)); }
