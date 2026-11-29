@@ -1,0 +1,210 @@
+/* =========================================================================
+   FAIXA "DO NOSSO BLOG" (11/2026), entre Serviços e Contato.
+   Variação 2 da proposta aprovada pelo Pedro em 28/11: faixa verde-escura,
+   o texto mais recente em destaque (capa, tema, título, resumo) e os outros
+   dois em lista ao lado. No celular a lista desce para baixo do destaque.
+   Sem animação de entrada (a cliente pediu menos animação).
+   O miolo vem de ferramentas/atualizar-faixa-blog.mjs e, no ar, é refeito
+   pelo scripts.js (atualizarFaixaDoBlog) com a mesma marcação.
+   ========================================================================= */
+
+.blog-faixa {
+  background: #3f4f3b;
+  color: #f7f5ee;
+  padding: 80px clamp(16px, 9vw, 130px) 96px;
+  font-family: "helvetica-neue-lt-pro", sans-serif;
+}
+
+.blog-faixa-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.blog-faixa-titulo {
+  margin: 0;
+  font-family: "zahrah", serif;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  line-height: 1.05;
+  color: inherit;
+}
+
+.blog-faixa-frase {
+  margin: 10px 0 0;
+  max-width: 34em;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.45;
+  color: #e4e9dc;
+}
+
+/* Os links da faixa herdam a cor: sem isto o Bootstrap os pintaria de azul, e a
+   regra a:hover dele pesa mais que uma classe, por isso a cor se repete no hover. */
+.blog-faixa-todos {
+  flex: none;
+  color: #f7f5ee;
+  text-decoration: none;
+  border: 1px solid #f7f5ee;
+  padding: 13px 22px;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.blog-faixa-todos:hover,
+.blog-faixa-todos:focus-visible {
+  background: #f7f5ee;
+  color: #3f4f3b;
+}
+
+.blog-faixa-grade {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.blog-destaque-link,
+.blog-lista-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.blog-destaque-link:hover,
+.blog-destaque-link:focus-visible,
+.blog-lista-link:hover,
+.blog-lista-link:focus-visible {
+  color: inherit;
+}
+.blog-destaque-link:focus-visible,
+.blog-lista-link:focus-visible,
+.blog-faixa-todos:focus-visible {
+  outline: 2px solid #cfe0b8;
+  outline-offset: 6px;
+}
+/* O título sublinha ao passar o mouse ou focar pelo teclado: é o sinal de link. */
+.blog-destaque-link:hover .blog-destaque-titulo,
+.blog-destaque-link:focus-visible .blog-destaque-titulo,
+.blog-lista-link:hover .blog-lista-titulo,
+.blog-lista-link:focus-visible .blog-lista-titulo {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* A capa: 16:8, recortada pela esquerda (as artes do blog trazem o título à
+   esquerda). ".blog-capa img" (0,1,1) vence o "img { height: auto }" do responsive.css. */
+.blog-capa {
+  aspect-ratio: 16 / 8;
+  background: #56684f;
+  border-radius: 4px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.blog-capa img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: left center;
+}
+/* Texto sem capa: o tema em letra grande no lugar da foto. */
+.blog-capa-tema {
+  font-family: "zahrah", serif;
+  font-weight: 500;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  color: #6f8560;
+  padding: 0 28px;
+  text-align: center;
+}
+
+.blog-tema {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #cfe0b8;
+}
+/* Algumas categorias do blog estão em minúscula ("gestão de resíduos"): a primeira
+   letra sobe só na tela, o nome no blog continua como a Teresa escreveu. */
+.blog-tema::first-letter,
+.blog-capa-tema::first-letter {
+  text-transform: uppercase;
+}
+.blog-destaque .blog-tema {
+  margin: 22px 0 10px;
+}
+
+.blog-destaque-titulo {
+  margin: 0 0 14px;
+  font-family: "zahrah", serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.2;
+  color: inherit;
+}
+.blog-capa-sem-foto + .blog-destaque-titulo {
+  margin-top: 22px;
+}
+
+.blog-resumo {
+  margin: 0;
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #e4e9dc;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(207, 224, 184, 0.5);
+}
+.blog-lista li {
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(207, 224, 184, 0.5);
+}
+.blog-lista-titulo {
+  margin: 8px 0 0;
+  font-family: "zahrah", serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: inherit;
+}
+.blog-lista-link > .blog-lista-titulo:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  .blog-faixa {
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+  .blog-faixa-topo {
+    display: block;
+  }
+  .blog-faixa-todos {
+    display: inline-block;
+    margin-top: 22px;
+  }
+  .blog-faixa-grade {
+    display: block;
+  }
+  .blog-lista {
+    margin-top: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-faixa-todos {
+    transition: none;
+  }
+}
