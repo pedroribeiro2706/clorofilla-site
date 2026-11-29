@@ -75,6 +75,102 @@ document.addEventListener("DOMContentLoaded", async (event) => {
         });
     }
 
+    // --- A FAIXA "DO NOSSO BLOG" (11/2026) ---
+    //
+    // A página já sai com os 3 textos mais recentes escritos no HTML (gerados por
+    // ferramentas/atualizar-faixa-blog.mjs a cada publicação). Depois do `load`, ela
+    // pergunta ao blog-recentes.php, que guarda a lista do blog por 1 hora no servidor,
+    // e, se vier uma lista boa, remonta a faixa. Assim um texto novo aparece em até 1 h
+    // sem publicar o site. Qualquer falha (blog fora do ar, resposta estranha, mais de
+    // 5 s) deixa a faixa como estava, sem escrever nada no console.
+    // O texto do blog entra SÓ por textContent/setAttribute: título nenhum vira código.
+    // A marcação é a MESMA de ferramentas/faixa-blog/montar-html.mjs (o
+    // validar-faixa-blog.mjs compara as duas). Fica ANTES da saída de quem pede menos
+    // movimento: a faixa não anima, e essa pessoa também deve ver os textos novos.
+    // Na versão de teste (*.vercel.app) o PHP não roda: a página nem pergunta.
+    const atualizarFaixaDoBlog = async () => {
+        const grade = document.querySelector('[data-blog-textos]');
+        if (!grade || /\.vercel\.app$/.test(location.hostname)) return;
+        const PREFIXO_TEXTO = 'https://blog.clorofillaambiental.com.br/';
+        const PREFIXO_CAPA = 'https://blog.clorofillaambiental.com.br/wp-content/uploads/';
+        const texto = (v) => typeof v === 'string';
+        const positivo = (v) => typeof v === 'number' && v > 0;
+        const valido = (t) => t && texto(t.titulo) && t.titulo.trim() !== ''
+            && texto(t.endereco) && t.endereco.startsWith(PREFIXO_TEXTO)
+            && texto(t.tema) && texto(t.resumo)
+            && (t.capa === null || (t.capa && texto(t.capa.url) && t.capa.url.startsWith(PREFIXO_CAPA)
+                && positivo(t.capa.largura) && positivo(t.capa.altura)));
+
+        let textos;
+        const desistir = new AbortController();
+        const prazo = setTimeout(() => desistir.abort(), 5000);
+        try {
+            const resposta = await fetch('blog-recentes.php', { credentials: 'omit', signal: desistir.signal });
+            if (!resposta.ok) return;
+            textos = (await resposta.json()).textos;
+        } catch (e) {
+            return;
+        } finally {
+            clearTimeout(prazo);
+        }
+        if (!Array.isArray(textos) || textos.length !== 3 || !textos.every(valido)) return;
+
+        const elemento = (tag, classe, conteudo) => {
+            const el = document.createElement(tag);
+            if (classe) el.className = classe;
+            if (conteudo !== undefined) el.textContent = conteudo;
+            return el;
+        };
+        const link = (classe, t) => {
+            const a = elemento('a', classe);
+            a.setAttribute('href', t.endereco);
+            return a;
+        };
+        const tema = (pai, t) => { if (t.tema) pai.append(elemento('p', 'blog-tema', t.tema)); };
+
+        const [primeiro, ...outros] = textos;
+        const destaque = elemento('article', 'blog-destaque');
+        const aDestaque = link('blog-destaque-link', primeiro);
+        if (primeiro.capa) {
+            const capa = elemento('div', 'blog-capa');
+            const img = document.createElement('img');
+            img.setAttribute('src', primeiro.capa.url);
+            img.setAttribute('width', String(primeiro.capa.largura));
+            img.setAttribute('height', String(primeiro.capa.altura));
+            img.setAttribute('alt', '');
+            img.setAttribute('loading', 'lazy');
+            img.setAttribute('decoding', 'async');
+            capa.append(img);
+            aDestaque.append(capa);
+        } else {
+            const capa = elemento('div', 'blog-capa blog-capa-sem-foto');
+            capa.append(elemento('span', 'blog-capa-tema', primeiro.tema || 'Blog da Clorofilla'));
+            aDestaque.append(capa);
+        }
+        tema(aDestaque, primeiro);
+        aDestaque.append(elemento('h3', 'blog-destaque-titulo', primeiro.titulo));
+        aDestaque.append(elemento('p', 'blog-resumo', primeiro.resumo));
+        destaque.append(aDestaque);
+
+        const lista = elemento('ul', 'blog-lista');
+        outros.forEach((t) => {
+            const item = document.createElement('li');
+            const a = link('blog-lista-link', t);
+            tema(a, t);
+            a.append(elemento('h3', 'blog-lista-titulo', t.titulo));
+            item.append(a);
+            lista.append(item);
+        });
+
+        const alturaAntes = grade.offsetHeight;
+        grade.replaceChildren(destaque, lista);
+        // A faixa mudou de altura: Contato e rodapé descem ou sobem, e os gatilhos das
+        // animações deles precisam ser recalculados.
+        if (grade.offsetHeight !== alturaAntes && window.ScrollTrigger) ScrollTrigger.refresh();
+    };
+    if (document.readyState === 'complete') atualizarFaixaDoBlog();
+    else window.addEventListener('load', atualizarFaixaDoBlog, { once: true });
+
     // Quem liga "reduzir movimento" no sistema não recebe animação nenhuma:
     // vê o site inteiro montado. Muita gente liga essa opção por enjoo ou
     // enxaqueca provocados por movimento — meia animação ainda incomoda.
