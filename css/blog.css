@@ -111,13 +111,15 @@
   object-fit: cover;
   object-position: left center;
 }
-/* Texto sem capa: o tema em letra grande no lugar da foto. */
+/* Texto sem capa: o tema em letra grande no lugar da foto. O verde-claro dos temas
+   (#cfe0b8, contraste 4,3 sobre #56684f); o #6f8560 da maquete dava 1,49 e reprovava
+   no axe (achado na revisão final, 29/11). */
 .blog-capa-tema {
   font-family: "zahrah", serif;
   font-weight: 500;
   font-size: 1.7rem;
   line-height: 1.15;
-  color: #6f8560;
+  color: #cfe0b8;
   padding: 0 28px;
   text-align: center;
 }

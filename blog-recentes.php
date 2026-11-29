@@ -33,13 +33,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
 
 $cache_arquivo = dirname(__DIR__) . '/clorofilla-blog-cache.json';
 $agora = time();
+// O arquivo guarda a lista boa (ou nenhuma) e quando o blog foi pedido pela última vez.
 $cache = ler_cache($cache_arquivo);
+$tem_lista = count($cache['textos']) === 3;
 
-if ($cache && $agora - $cache['gravado'] < VALIDADE) {
+if ($tem_lista && $agora - $cache['gravado'] < VALIDADE) {
     responder(200, ['textos' => $cache['textos']]);
 }
-if ($cache && $agora - $cache['tentado'] < ESPERA_DEPOIS_DE_FALHA) {
-    responder(200, ['textos' => $cache['textos']]);
+// Falhou há menos de 10 min: não insiste no blog (com ou sem lista guardada).
+if ($agora - $cache['tentado'] < ESPERA_DEPOIS_DE_FALHA) {
+    $tem_lista ? responder(200, ['textos' => $cache['textos']]) : responder(503, ['textos' => []], false);
 }
 
 $textos = extrair_textos(json_decode((string) buscar_blog(), true));
@@ -48,12 +51,9 @@ if (count($textos) === 3) {
     responder(200, ['textos' => $textos]);
 }
 
-if ($cache) {
-    $cache['tentado'] = $agora;
-    gravar_cache($cache_arquivo, $cache);
-    responder(200, ['textos' => $cache['textos']]);
-}
-responder(503, ['textos' => []], false);
+$cache['tentado'] = $agora;
+gravar_cache($cache_arquivo, $cache);
+$tem_lista ? responder(200, ['textos' => $cache['textos']]) : responder(503, ['textos' => []], false);
 
 
 function responder(int $status, array $corpo, bool $guardar = true): void
@@ -73,19 +73,18 @@ function responder(int $status, array $corpo, bool $guardar = true): void
     exit;
 }
 
-function ler_cache(string $arquivo): ?array
+// Sempre devolve {gravado, tentado, textos}; textos vazio quando não há lista boa guardada.
+function ler_cache(string $arquivo): array
 {
-    if (!is_readable($arquivo)) {
-        return null;
-    }
-    $dados = json_decode((string) @file_get_contents($arquivo), true);
-    if (!is_array($dados) || !isset($dados['gravado'], $dados['textos']) || !is_array($dados['textos'])
-        || count($dados['textos']) !== 3) {
-        return null;
-    }
-    $dados['gravado'] = (int) $dados['gravado'];
-    $dados['tentado'] = (int) ($dados['tentado'] ?? 0);
-    return $dados;
+    $dados = is_readable($arquivo) ? json_decode((string) @file_get_contents($arquivo), true) : null;
+    $dados = is_array($dados) ? $dados : [];
+    $textos = (isset($dados['textos']) && is_array($dados['textos']) && count($dados['textos']) === 3)
+        ? $dados['textos'] : [];
+    return [
+        'gravado' => $textos ? (int) ($dados['gravado'] ?? 0) : 0,
+        'tentado' => (int) ($dados['tentado'] ?? 0),
+        'textos' => $textos,
+    ];
 }
 
 // Sem pasta gravável, segue sem cache (cada visita pergunta ao blog).
