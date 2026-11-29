@@ -35,3 +35,8 @@ form-handler.php
 # Regras de servidor do Apache. A Vercel não é Apache: aqui isso não é
 # configuração, é um arquivo de texto público.
 .htaccess
+
+# --- Acrescentado em 29/11/2026, faixa do blog ---
+# Mesmo motivo do form-handler.php: na Vercel seria código-fonte à vista. Lá a faixa
+# mostra os 3 textos escritos no index.html; a troca automática só acontece no ar.
+blog-recentes.php
