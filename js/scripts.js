@@ -1455,7 +1455,8 @@ document.addEventListener("DOMContentLoaded", async (event) => {
         animateSlideTransition(oldIndex, currentSlideIndex);
         updateNextSlideTitle();
       });
-    } else {
+    } else if (nextButton) {
+      // Sem botão não há carrossel: é o bloco parado (desde 13/12/2026), e isso não é erro.
       console.warn('Slider não pôde ser inicializado: elementos faltando ou contagem de slides/imagens não corresponde.');
     }
 

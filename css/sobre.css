@@ -385,3 +385,27 @@
     padding-right: 30px;
     /* Remova qualquer position: absolute/fixed/z-index alto antigo */
 }
+
+
+/* ---------------------------------------------------------------------------
+   Bloco parado de "Minimizando Riscos" (13/12/2026). Era o carrossel.
+   A imagem e a caixa de texto ficaram menores, com mais respiro nas laterais
+   (pedido do Pedro). No celular quem manda é o responsive.css.
+   --------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+    .image-text-slider-section {
+        padding-right: 6vw; /* a caixa de texto passa da imagem para a direita: isto centraliza o conjunto */
+    }
+    .its-container {
+        max-width: min(960px, 62vw);
+    }
+    .its-content-slider {
+        max-width: 540px;
+        min-height: 0;
+        padding: 34px;
+    }
+    .its-slide-text {
+        font-size: 1.3rem;
+        margin-bottom: 0;
+    }
+}
