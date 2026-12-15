@@ -1368,7 +1368,7 @@ document.addEventListener("DOMContentLoaded", async (event) => {
   
       // Parallax no content slider
       gsap.to(itsContentSlider, {
-        y: 550,
+        y: 160, // era 550: a caixa descia rápido e passava do fim da seção, que a cortava (Pedro, 15/12/2026)
         ease: "none",
         scrollTrigger: {
           trigger: itsSection,

@@ -394,6 +394,7 @@
    --------------------------------------------------------------------------- */
 @media (min-width: 992px) {
     .image-text-slider-section {
+        padding-top: 30px; /* era 100px: o bloco fica mais perto do título (Pedro, 15/12/2026) */
         padding-right: 6vw; /* a caixa de texto passa da imagem para a direita: isto centraliza o conjunto */
     }
     .its-container {
@@ -401,6 +402,7 @@
     }
     .its-content-slider {
         max-width: 540px;
+        bottom: 4%; /* era 35%: com o deslocamento menor, a caixa já nasce no canto de baixo da foto */
         min-height: 0;
         padding: 34px;
     }
