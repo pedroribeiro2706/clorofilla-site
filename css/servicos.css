@@ -373,3 +373,19 @@
   line-height: 1.35;
   color: #253025;
 }
+
+
+/* A sanfona alinhada com o bloco de texto de cima (Pedro, 15/12/2026): mesma margem
+   esquerda e mesma largura do .servicos-content. No celular continua na largura toda. */
+@media (min-width: 992px) {
+  .servicos-accordion {
+    margin-left: 3rem;
+    width: calc(86% - 6rem);
+  }
+}
+@media (min-width: 1201px) {
+  .servicos-accordion {
+    margin-left: 5rem;
+    width: calc(80% - 10rem);
+  }
+}
