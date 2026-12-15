@@ -543,238 +543,131 @@
                       <p class="servicos-secondary-text">Atuamos em todo o Brasil, com equipes multidisciplinares que conectam estudos técnicos, licenças, programas de gestão e projetos de recuperação.</p>
                   </div>
               </div>
+              <!-- Os 7 grupos de serviços: texto da Teresa, recebido em 15/12/2026. Cada grupo abre uma
+                   frase e uma lista simples (os itens não abrem mais, pedido dela). Todos nascem fechados:
+                   quem decide é o aria-expanded="false", lido pelo JavaScript no carregamento. -->
               <div class="servicos-accordion" role="presentation">
                   <div class="servicos-accordion-item">
-                      <!-- aria-expanded="false" desde 14/09/2026, a pedido do Pedro: o acordeão
-                           abre com TODOS os itens fechados. Era "true" e este primeiro item já
-                           vinha aberto. É esta marca que decide o estado inicial: o JavaScript a
-                           lê no carregamento e fecha ou abre o painel conforme ela. -->
                       <button class="servicos-accordion-trigger" id="servicos-trigger-licenciamento" type="button" aria-expanded="false" aria-controls="servicos-panel-licenciamento">
-                          <span class="servicos-accordion-title">Licenciamento e Estudos Ambientais</span>
+                          <span class="servicos-accordion-title">Licenciamento e Regularização Ambiental</span>
                           <span class="servicos-accordion-icon" aria-hidden="true"></span>
                       </button>
-                      <div class="servicos-accordion-panel" id="servicos-panel-licenciamento" role="region" aria-labelledby="servicos-trigger-licenciamento">
+                      <div class="servicos-accordion-panel" id="servicos-panel-licenciamento" role="region" aria-labelledby="servicos-trigger-licenciamento" hidden>
+                          <p class="servicos-grupo-frase">Enquadramento de obras e atividades e acompanhamento dos processos junto aos órgãos ambientais.</p>
                           <ul class="servicos-accordion-list">
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-lp">
-                                      Licenciamento Ambiental (empreendimentos em geral)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-lp" hidden>
-                                      <p>Assessoria completa em processos de LP, LI e LO.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-li">
-                                      Licenciamento Minerário
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-li" hidden>
-                                      <p>Elaboração de estudos e relatórios técnicos exigidos pela ANM e órgãos ambientais.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-lo">
-                                      EIA/RIMA
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-lo" hidden>
-                                      <p>Estudo e Relatório de Impacto Ambiental: avaliação de grandes empreendimentos com medidas mitigadoras.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-corretivo">
-                                      EVTEA
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-corretivo" hidden>
-                                      <p>Estudo de Viabilidade Técnica, Econômica e Ambiental. Análise integrada da viabilidade técnica, econômica e ambiental.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-aaf">
-                                      Diagnósticos Ambientais (físico, biótico e social)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-aaf" hidden>
-                                      <p>Levantamento das condições naturais e sociais da área de influência.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-eia">
-                                      Estudos Hidrológicos
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-eia" hidden>
-                                      <p>Análise do ciclo hidrológico e disponibilidade hídrica.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-rima">
-                                      Estudos Hidráulicos
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-rima" hidden>
-                                      <p>Avaliação do escoamento e desempenho de estruturas.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-ras">
-                                      Inventário Florestal
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-ras" hidden>
-                                      <p>Levantamento quantitativo e qualitativo da vegetação.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-rca">
-                                      Avaliação Socioambiental
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-rca" hidden>
-                                      <p>Mapeamento de riscos e prevenção de conflitos com comunidades e órgãos reguladores.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-rtr">
-                                      Outorga de Água
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-rtr" hidden>
-                                      <p>Processos de captação e lançamento de efluentes em corpos hídricos.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-licenciamento-eva">
-                                      Geoprocessamento e Geotecnologias
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-licenciamento-eva" hidden>
-                                      <p>Uso de SIG, drones e análises multicritério para suporte à tomada de decisão.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="conectividade-ecológica">
-                                      Ecologia de Estradas e Passagens de Fauna
-                                  </button>
-                                  <div class="servicos-item-panel" id="conectividade-ecológica" hidden>
-                                      <p>Soluções para conectividade ecológica em rodovias (passagens aéreas, subterrâneas, cercas e sinalização).</p>
-                                  </div>
-                              </li>
+                              <li class="servicos-item servicos-item-simples">Licença Prévia, de Instalação e de Operação</li>
+                              <li class="servicos-item servicos-item-simples">Renovação e regularização ambiental</li>
+                              <li class="servicos-item servicos-item-simples">Atendimento a condicionantes, exigências e notificações</li>
+                              <li class="servicos-item servicos-item-simples">Outorgas e regularização de recursos hídricos</li>
+                              <li class="servicos-item servicos-item-simples">Autorização de Supressão de Vegetação (ASV)</li>
+                          </ul>
+                      </div>
+                  </div>
+                  <div class="servicos-accordion-item">
+                      <button class="servicos-accordion-trigger" id="servicos-trigger-estudos" type="button" aria-expanded="false" aria-controls="servicos-panel-estudos">
+                          <span class="servicos-accordion-title">Estudos Técnicos e Diagnósticos</span>
+                          <span class="servicos-accordion-icon" aria-hidden="true"></span>
+                      </button>
+                      <div class="servicos-accordion-panel" id="servicos-panel-estudos" role="region" aria-labelledby="servicos-trigger-estudos" hidden>
+                          <p class="servicos-grupo-frase">Estudos para avaliar a viabilidade ambiental, identificar impactos e definir medidas de controle.</p>
+                          <ul class="servicos-accordion-list">
+                              <li class="servicos-item servicos-item-simples">EIA/RIMA e avaliação de impactos ambientais</li>
+                              <li class="servicos-item servicos-item-simples">RCA</li>
+                              <li class="servicos-item servicos-item-simples">EVTEA e estudo de alternativas locacionais</li>
+                              <li class="servicos-item servicos-item-simples">Diagnósticos físico, biótico e socioeconômico</li>
+                              <li class="servicos-item servicos-item-simples">Estudos de fauna e flora</li>
+                              <li class="servicos-item servicos-item-simples">Estudos hidrológicos e hidráulicos</li>
+                              <li class="servicos-item servicos-item-simples">Levantamento de passivos ambientais</li>
+                              <li class="servicos-item servicos-item-simples">Projetos de zoopassagens</li>
                           </ul>
                       </div>
                   </div>
                   <div class="servicos-accordion-item">
                       <button class="servicos-accordion-trigger" id="servicos-trigger-planos" type="button" aria-expanded="false" aria-controls="servicos-panel-planos">
-                          <span class="servicos-accordion-title">Planos, Programas e Gestão Ambiental</span>
+                          <span class="servicos-accordion-title">Planos e Programas Ambientais</span>
                           <span class="servicos-accordion-icon" aria-hidden="true"></span>
                       </button>
                       <div class="servicos-accordion-panel" id="servicos-panel-planos" role="region" aria-labelledby="servicos-trigger-planos" hidden>
+                          <p class="servicos-grupo-frase">Elaboração e gestão dos planos e programas exigidos no licenciamento, incluindo resíduos sólidos e efluentes.</p>
                           <ul class="servicos-accordion-list">
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-planos-pca">
-                                      PBA (Programa Básico Ambiental)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-planos-pca" hidden>
-                                      <p>Diretrizes para mitigação e controle de impactos em obras.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-planos-pgrs">
-                                      PGRS (Plano de Gerenciamento de Resíduos Sólidos)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-planos-pgrs" hidden>
-                                      <p>Gestão responsável dos resíduos, da geração à disposição final.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-planos-pgrss">
-                                      PAE (Plano de Ação de Emergência)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-planos-pgrss" hidden>
-                                      <p>Protocolos para resposta imediata a incidentes ambientais.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-planos-comunicacao">
-                                      PCA/PCAO (Plano de Controle Ambiental ou de Obras)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-planos-comunicacao" hidden>
-                                      <p>Planejamento de medidas de controle durante obras.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-planos-monitoramento-agua">
-                                      Supervisão, Gestão e Acompanhamento Ambiental
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-planos-monitoramento-agua" hidden>
-                                      <p>Monitoramento técnico e sistemático do cumprimento de condicionantes e normas ambientais.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-planos-monitoramento-fauna-flora">
-                                      Monitoramento de Fauna e Flora
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-planos-monitoramento-fauna-flora" hidden>
-                                      <p>Acompanhamento da biodiversidade e proposição de medidas de conservação.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-planos-sga">
-                                      Monitoramento de Qualidade Ambiental (ar, água, solo, ruído)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-planos-sga" hidden>
-                                      <p>Avaliação contínua e relatórios técnicos de conformidade.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-planos-auditorias">
-                                      Educação Ambiental e Treinamentos
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-planos-auditorias" hidden>
-                                      <p>Capacitações para equipes, comunidades e empresas.</p>
-                                  </div>
-                              </li>
+                              <li class="servicos-item servicos-item-simples">Plano Básico Ambiental (PBA)</li>
+                              <li class="servicos-item servicos-item-simples">Plano de Controle Ambiental (PCA)</li>
+                              <li class="servicos-item servicos-item-simples">Gerenciamento e supervisão de programas ambientais</li>
+                              <li class="servicos-item servicos-item-simples">Plano de Gerenciamento de Resíduos Sólidos (PGRS)</li>
+                              <li class="servicos-item servicos-item-simples">Plano de Gerenciamento de Resíduos da Construção Civil (PGRCC)</li>
+                              <li class="servicos-item servicos-item-simples">Gestão de MTR, CDF e rastreabilidade</li>
                           </ul>
                       </div>
                   </div>
                   <div class="servicos-accordion-item">
-                      <button class="servicos-accordion-trigger" id="servicos-trigger-recuperacao" type="button" aria-expanded="false" aria-controls="servicos-panel-recuperacao">
-                          <span class="servicos-accordion-title">Recuperação e Regularização Ambiental</span>
+                      <button class="servicos-accordion-trigger" id="servicos-trigger-gestao" type="button" aria-expanded="false" aria-controls="servicos-panel-gestao">
+                          <span class="servicos-accordion-title">Gestão, Supervisão e Monitoramento Ambiental</span>
                           <span class="servicos-accordion-icon" aria-hidden="true"></span>
                       </button>
-                      <div class="servicos-accordion-panel" id="servicos-panel-recuperacao" role="region" aria-labelledby="servicos-trigger-recuperacao" hidden>
+                      <div class="servicos-accordion-panel" id="servicos-panel-gestao" role="region" aria-labelledby="servicos-trigger-gestao" hidden>
+                          <p class="servicos-grupo-frase">Acompanhamento em campo durante a obra e monitoramento contínuo na operação, para garantir que licenças, condicionantes e programas sejam cumpridos.</p>
                           <ul class="servicos-accordion-list">
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-recuperacao-prad">
-                                      PRAD (Projeto de Recuperação de Áreas Degradadas)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-recuperacao-prad" hidden>
-                                      <p>Restauração da vegetação e das funções ecológicas.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-recuperacao-reflorestamento">
-                                      Restauração Florestal
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-recuperacao-reflorestamento" hidden>
-                                      <p>Reflorestamento e criação de corredores ecológicos.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-recuperacao-nascentes">
-                                      Gestão de Passivos Ambientais
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-recuperacao-nascentes" hidden>
-                                      <p>Identificação e recuperação de áreas degradadas.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-recuperacao-regularizacao">
-                                      Cadastro Ambiental Rural (CAR)
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-recuperacao-regularizacao" hidden>
-                                      <p>Inscrição, retificação e adequação de imóveis rurais, com regularização de APP e Reserva Legal.</p>
-                                  </div>
-                              </li>
-                              <li class="servicos-item">
-                                  <button class="servicos-item-trigger" type="button" aria-expanded="false" aria-controls="servicos-item-recuperacao-monitoramento">
-                                      Planos e Programas de Compensação Ambiental
-                                  </button>
-                                  <div class="servicos-item-panel" id="servicos-item-recuperacao-monitoramento" hidden>
-                                      <p>Desenvolvimento de medidas compensatórias exigidas em licenciamento.</p>
-                                  </div>
-                              </li>
+                              <li class="servicos-item servicos-item-simples">Acompanhamento de licenças e condicionantes</li>
+                              <li class="servicos-item servicos-item-simples">Supervisão de programas e medidas de controle</li>
+                              <li class="servicos-item servicos-item-simples">Inspeções e vistorias de campo</li>
+                              <li class="servicos-item servicos-item-simples">Gestão de não conformidades e ações corretivas</li>
+                              <li class="servicos-item servicos-item-simples">Relatórios técnicos e registros fotográficos</li>
+                              <li class="servicos-item servicos-item-simples">Treinamentos e orientações ambientais</li>
+                              <li class="servicos-item servicos-item-simples">Apoio e assessoramento técnico ambiental</li>
+                              <li class="servicos-item servicos-item-simples">Monitoramento ambiental</li>
+                              <li class="servicos-item servicos-item-simples">Sistema de Gestão Ambiental (SGA)</li>
+                              <li class="servicos-item servicos-item-simples">Indicadores e avaliação de desempenho ambiental</li>
+                              <li class="servicos-item servicos-item-simples">Monitoramento de passivos ambientais</li>
+                              <li class="servicos-item servicos-item-simples">Fiscalização ambiental de concessões</li>
+                          </ul>
+                      </div>
+                  </div>
+                  <div class="servicos-accordion-item">
+                      <button class="servicos-accordion-trigger" id="servicos-trigger-vegetacao" type="button" aria-expanded="false" aria-controls="servicos-panel-vegetacao">
+                          <span class="servicos-accordion-title">Vegetação, Recuperação e Compensação Florestal</span>
+                          <span class="servicos-accordion-icon" aria-hidden="true"></span>
+                      </button>
+                      <div class="servicos-accordion-panel" id="servicos-panel-vegetacao" role="region" aria-labelledby="servicos-trigger-vegetacao" hidden>
+                          <p class="servicos-grupo-frase">Caracterização da vegetação, recuperação de áreas degradadas e cumprimento de compensações.</p>
+                          <ul class="servicos-accordion-list">
+                              <li class="servicos-item servicos-item-simples">Inventário florestal e estudos fitossociológicos</li>
+                              <li class="servicos-item servicos-item-simples">Plano de Recuperação de Áreas Degradadas (PRAD)</li>
+                              <li class="servicos-item servicos-item-simples">Compensação, reposição florestal e plantio compensatório</li>
+                              <li class="servicos-item servicos-item-simples">Paisagismo e revegetação</li>
+                              <li class="servicos-item servicos-item-simples">Mapeamento de APP</li>
+                              <li class="servicos-item servicos-item-simples">Supervisão de plantios e monitoramento de áreas recuperadas</li>
+                          </ul>
+                      </div>
+                  </div>
+                  <div class="servicos-accordion-item">
+                      <button class="servicos-accordion-trigger" id="servicos-trigger-socioambiental" type="button" aria-expanded="false" aria-controls="servicos-panel-socioambiental">
+                          <span class="servicos-accordion-title">Gestão Socioambiental</span>
+                          <span class="servicos-accordion-icon" aria-hidden="true"></span>
+                      </button>
+                      <div class="servicos-accordion-panel" id="servicos-panel-socioambiental" role="region" aria-labelledby="servicos-trigger-socioambiental" hidden>
+                          <p class="servicos-grupo-frase">Relação do empreendimento com as comunidades e o território.</p>
+                          <ul class="servicos-accordion-list">
+                              <li class="servicos-item servicos-item-simples">Estudos socioeconômicos</li>
+                              <li class="servicos-item servicos-item-simples">Programas de comunicação social</li>
+                              <li class="servicos-item servicos-item-simples">Programas de educação ambiental</li>
+                              <li class="servicos-item servicos-item-simples">Desapropriação, reassentamento e relocação de famílias</li>
+                              <li class="servicos-item servicos-item-simples">Cadastro de imóveis</li>
+                          </ul>
+                      </div>
+                  </div>
+                  <div class="servicos-accordion-item">
+                      <button class="servicos-accordion-trigger" id="servicos-trigger-geo" type="button" aria-expanded="false" aria-controls="servicos-panel-geo">
+                          <span class="servicos-accordion-title">Geoprocessamento e Levantamentos com Drone</span>
+                          <span class="servicos-accordion-icon" aria-hidden="true"></span>
+                      </button>
+                      <div class="servicos-accordion-panel" id="servicos-panel-geo" role="region" aria-labelledby="servicos-trigger-geo" hidden>
+                          <p class="servicos-grupo-frase">Mapas e dados geoespaciais para estudos, projetos e acompanhamento de obras.</p>
+                          <ul class="servicos-accordion-list">
+                              <li class="servicos-item servicos-item-simples">Mapeamentos temáticos e análises espaciais</li>
+                              <li class="servicos-item servicos-item-simples">Levantamentos topográficos</li>
+                              <li class="servicos-item servicos-item-simples">Ortomosaicos e modelos digitais de terreno</li>
+                              <li class="servicos-item servicos-item-simples">Curvas de nível e bases para projetos</li>
+                              <li class="servicos-item servicos-item-simples">Monitoramento de áreas por imagem</li>
                           </ul>
                       </div>
                   </div>

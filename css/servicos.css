@@ -347,3 +347,29 @@
     padding: 1rem 0;
   }
 }
+
+
+/* ---------------------------------------------------------------------------
+   Os 7 grupos (15/12/2026): cada grupo abre uma frase e uma lista simples.
+   Os itens não abrem mais, então não são botões.
+   --------------------------------------------------------------------------- */
+.servicos-grupo-frase {
+  margin: 1.3rem 0 0 0;
+  max-width: 46rem;
+  font-family: "helvetica-neue-lt-pro", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: #4a4f47;
+}
+.servicos-grupo-frase + .servicos-accordion-list {
+  margin-top: 0.6rem;
+}
+.servicos-item-simples {
+  padding: 0.85rem 0;
+  font-family: "helvetica-neue-lt-pro", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: #253025;
+}
