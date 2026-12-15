@@ -286,3 +286,10 @@ body {
      Na reunião de 27/11 a Teresa e o Pedro voltaram a "Um Futuro Sustentável", que sempre coube. */
   .panel-content-orange-text-container h2.panel-content-orange-title { font-size: min(clamp(3.5rem, 7vw, 4.5rem), calc((100vw - 48px) / 7.2)); }
 }
+
+
+/* Foto do bloco "Minimizando Riscos" no celular (15/12/2026): zoom menor que no computador,
+   para as três pessoas caberem na moldura deitada. */
+@media (max-width: 991px) {
+  .its-image-frame .its-slide-bg-image.active { scale: 1.12; left: 0; }
+}

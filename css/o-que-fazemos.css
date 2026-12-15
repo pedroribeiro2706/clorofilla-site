@@ -331,3 +331,13 @@
         font-size: 0.8rem;
     }
 }
+
+
+/* 5 cartões (setores atendidos, 15/12/2026): a segunda fileira, com 2, fica centralizada. */
+@media (min-width: 992px) {
+    .oqf-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
