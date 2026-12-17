@@ -293,3 +293,21 @@ body {
 @media (max-width: 991px) {
   .its-image-frame .its-slide-bg-image.active { scale: 1.12; left: 0; }
 }
+
+/* 17/12/2026: na tela "COMEÇA NO PRESENTE" o logo saía pela borda de baixo em telas baixas
+   (medido: 20 px a 1366 x 768, 66 px a 1280 x 720, 135 px a 1024 x 768). Título, texto e logo
+   tinham medidas fixas que somavam mais que a altura da tela. Agora os espaços e o logo
+   encolhem conforme a tela fica mais baixa que 900 px; de 900 px para cima nada muda. */
+@media (min-width: 992px) {
+  .panel-content-white {
+    padding-top: clamp(44px, calc(90px - (900px - 100vh) * 0.2), 90px);
+    padding-bottom: clamp(44px, calc(90px - (900px - 100vh) * 0.2), 90px);
+  }
+  .panel-content-white-text-container h2 { margin-bottom: clamp(16px, calc(100px - (900px - 100vh) * 0.5), 100px); }
+  .panel-content-white-text { margin-bottom: clamp(16px, calc(50px - (900px - 100vh) * 0.15), 50px); }
+  .panel-02-logo {
+    height: clamp(110px, calc(240px - (900px - 100vh) * 0.6), 240px);
+    width: auto;
+    aspect-ratio: 380 / 240;
+  }
+}
