@@ -981,7 +981,10 @@ document.addEventListener("DOMContentLoaded", async (event) => {
                     stagger: 0.02, // Letras vão subindo uma a uma
                     scrollTrigger: {
                         trigger: headingWrapper,
-                        start: "top 80%", // Quando 80% do wrapper entra na tela
+                        // 17/12/2026: era "top 80%". Com o título menor (5rem), o topo dele ficou
+                        // abaixo dos 80% da tela e a entrada nunca disparava: o título não aparecia.
+                        // "top bottom" dispara assim que ele está na tela, em qualquer tamanho.
+                        start: "top bottom",
                         once: true // Só anima uma vez
                     }
                 });
