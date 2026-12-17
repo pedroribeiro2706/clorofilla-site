@@ -927,15 +927,36 @@ document.addEventListener("DOMContentLoaded", async (event) => {
         
         let scrollAmount = window.innerWidth * 1.5; // 150vw
 
+        // 17/12/2026: a Teresa achava que o painel laranja "CONSULTORIA AMBIENTAL" passava rápido
+        // demais. Causa: a tela ficava presa só enquanto os painéis andavam de lado; no instante
+        // em que o laranja terminava de entrar, a página já começava a subir. Agora a tela fica
+        // presa mais um trecho (ESPERA_NO_FIM), com o último painel parado e inteiro.
+        // Quem prende a tela passou a ser um gatilho próprio, separado do movimento lateral:
+        // assim o movimento continua um tween simples e linear, que é o que os gatilhos com
+        // containerAnimation (parallax, tela "começa no presente", título laranja) exigem.
+        const ESPERA_NO_FIM = () => window.innerHeight * 0.6;
+        const prende = ScrollTrigger.create({
+            id: 'rolagem-lateral-prende',
+            trigger: horizontalSection,
+            pin: true,
+            start: "top top",
+            end: () => "+=" + (scrollAmount + ESPERA_NO_FIM()),
+            invalidateOnRefresh: true
+        });
+
         // Navegação do Scroll Horizontal
         const scrollHorizontal = gsap.to(horizontalSection, {
             x: () => -scrollAmount,
             ease: "none",
             scrollTrigger: {
-                trigger: horizontalSection, // Pin the horizontal scroll section
-                pin: true,
+                trigger: horizontalSection,
+                // Começa no mesmo ponto em que a tela prende e dura só o trecho lateral.
+                // Em número, e não "top top": a seção já está presa pelo gatilho acima, e o
+                // ScrollTrigger contaria esse trecho preso antes de começar (testado: o
+                // movimento só começava depois de a tela soltar).
+                start: () => prende.start,
                 scrub: 1,
-                end: () => "+=" + scrollAmount, 
+                end: () => prende.start + scrollAmount,
                 invalidateOnRefresh: true
             }
         });
