@@ -1122,23 +1122,23 @@ document.addEventListener("DOMContentLoaded", async (event) => {
             // Define o quanto ele vai começar fora da tela (em px ou em %)
             gsap.set(orangeTitle, { x: '-120%', opacity: 0.8 }); // começa bem fora da esquerda
 
+            // 17/12/2026 (noite): o título entrava rápido demais (Teresa na reunião, Pedro depois).
+            // Antes: percorria o caminho inteiro em 22% da largura da tela de rolagem (317 px a
+            // 1440), com 'expo.out', que gasta quase todo o movimento logo no começo.
+            // Agora: começa quando o painel laranja aponta na tela e chega ao lugar junto com o
+            // painel, quando ele para (720 px de rolagem a 1440: mais que o dobro do trecho antigo),
+            // com 'power1.out', bem mais suave. Terminar depois de o painel parar foi testado e
+            // descartado: quem parasse ali via o "C" cortado na borda (queixa de 28/11).
             gsap.to(orangeTitle, {
                 x: '0%',
                 opacity: 0.8,
-                ease: 'expo.out',
-                duration: 1.2,
+                ease: 'power1.out',
                 scrollTrigger: {
-                trigger: orangePanel,
-                containerAnimation: scrollHorizontal, // sua timeline de scroll horizontal
-                start: 'left 72%',  // Quando a seção começa a entrar na viewport
-                // 28/11/2026: era 'right 80%', ponto que a rolagem nunca alcança (o painel para
-                // com a borda direita em 100% da tela). O título parava a ~97% do caminho, 12 a
-                // 17 px antes do lugar. Agora termina quando o painel para.
-                end: 'right right',
-                // 28/11/2026: era 3 (o título levava ~3 s para alcançar a rolagem; quem parava
-                // de rolar via o "C" ainda entrando por trás da foto). Aprovado pelo Pedro.
-                scrub: 1,
-                // markers: true,     // Habilite para debugar a animação
+                    id: 'titulo-laranja',
+                    start: () => prende.start + window.innerWidth,
+                    end: () => prende.start + scrollAmount,
+                    scrub: 1,
+                    invalidateOnRefresh: true
                 }
             });
         }
