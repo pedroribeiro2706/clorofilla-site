@@ -124,6 +124,9 @@ document.addEventListener("DOMContentLoaded", async (event) => {
         const link = (classe, t) => {
             const a = elemento('a', classe);
             a.setAttribute('href', t.endereco);
+            // O blog abre em outra aba, para o visitante não sair do site (Teresa, 17/12/2026).
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener');
             return a;
         };
         const tema = (pai, t) => { if (t.tema) pai.append(elemento('p', 'blog-tema', t.tema)); };
