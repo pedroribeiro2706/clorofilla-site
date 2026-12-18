@@ -333,11 +333,20 @@
 }
 
 
-/* 5 cartões (setores atendidos, 15/12/2026): a segunda fileira, com 2, fica centralizada. */
+/* 4 cartões (18/12/2026: a Teresa tirou "Órgãos e Empresas Públicas"; eram 5 desde 15/12).
+   Com 3 por fileira sobrava 1 sozinho embaixo. Agora: 2 x 2 até 1399 px de largura e os
+   4 lado a lado de 1400 px para cima (4 x 300 px + 3 vãos de 2rem = 1296 px).
+   Se o número de cartões mudar de novo, rever estas duas larguras. */
 @media (min-width: 992px) {
     .oqf-grid {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
+        max-width: calc(600px + 2rem);
+    }
+}
+@media (min-width: 1400px) {
+    .oqf-grid {
+        max-width: calc(1200px + 6rem);
     }
 }

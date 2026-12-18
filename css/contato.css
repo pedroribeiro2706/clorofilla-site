@@ -125,6 +125,17 @@
   text-underline-offset: 0.18em;
 }
 
+/* 18/12/2026: cartao do Instagram (pedido da Teresa). Duas linhas: o chamado em cima,
+   no peso do cartao, e o endereco da conta embaixo, mais leve. */
+.contato-card-link-duas-linhas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.contato-card-arroba {
+  font-weight: 400;
+}
+
 /* Texto so para leitor de tela: o cartao do WhatsApp mostra o icone e o numero;
    quem ouve a pagina precisa da palavra. O recorte do Bootstrap nao trouxe a
    .visually-hidden; esta e a mesma receita. */
