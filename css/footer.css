@@ -4,9 +4,10 @@
  */
 
  .footer-main {
-    /* 18/12/2026: era #2d2d2d (quase preto). A Teresa pediu verde escuro; este e o verde
-       do fundo da primeira tela (hero.css). */
-    background: #1b4118;
+    /* 18/12/2026: era #2d2d2d (quase preto). A Teresa pediu verde escuro. O Pedro decidiu
+       no mesmo dia: o MESMO verde da faixa do blog (.blog-faixa, em blog.css), para o site
+       nao ter dois verdes escuros. Mudou um, muda o outro. */
+    background: #3f4f3b;
     color: #fff;
     font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     padding-bottom: 2.5rem;
