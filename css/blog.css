@@ -15,11 +15,14 @@
   font-family: "helvetica-neue-lt-pro", sans-serif;
 }
 
+/* 18/12/2026 (Pedro): o topo usa AS MESMAS COLUNAS da grade de baixo (.blog-faixa-grade),
+   para o título e a frase ficarem na coluna da capa, sem invadir a coluna da lista.
+   Mudou a proporção de uma, muda a da outra. */
 .blog-faixa-topo {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 56px;
   align-items: baseline;
-  gap: 24px;
   margin-bottom: 44px;
 }
 
@@ -34,7 +37,9 @@
 
 .blog-faixa-frase {
   margin: 10px 0 0;
-  max-width: 34em;
+  /* Vai até a borda direita da capa (a coluna é a do .blog-faixa-topo). O "pretty"
+     evita a última linha com uma palavra só. */
+  text-wrap: pretty;
   font-weight: 300;
   font-size: clamp(1.05rem, 1.4vw, 1.3rem);
   line-height: 1.45;
@@ -44,7 +49,7 @@
 /* Os links da faixa herdam a cor: sem isto o Bootstrap os pintaria de azul, e a
    regra a:hover dele pesa mais que uma classe, por isso a cor se repete no hover. */
 .blog-faixa-todos {
-  flex: none;
+  justify-self: end;
   color: #f7f5ee;
   text-decoration: none;
   border: 1px solid #f7f5ee;
