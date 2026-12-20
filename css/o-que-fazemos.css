@@ -219,7 +219,8 @@
 
 .oqf-question {
     font-family: 'Zahrah', sans-serif; /* Fonte Zahrah */
-    font-weight: 400; /* Peso da fonte */
+    /* 20/12/2026 (Pedro): 500, a mesma espessura da serifa nas outras seções (era 400). */
+    font-weight: 500;
     color: rgba(255, 255, 255, 0.7); /* Cor do texto: BRANCO com 70% de transparência */
     font-size: 1.6rem;
     line-height: 1.25;

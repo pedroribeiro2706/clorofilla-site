@@ -140,7 +140,9 @@
   font-family: 'Zahrah', serif;
   font-size: clamp(1.7rem, 2.8vw, 2.2rem);
   color: #4a5b46;
-  font-weight: 600;
+  /* 20/12/2026 (Pedro): 500, a mesma espessura da serifa nas outras seções. O kit da Adobe só tem
+     400 e 500 da zahrah: com 600 o navegador engrossava a letra por conta própria. */
+  font-weight: 500;
   letter-spacing: 0.02em;
 }
 
