@@ -152,6 +152,10 @@
   max-width: 38vw;
   width: 100%;
   text-align: center;
+  /* 19/12/2026 (Pedro): a frase não pode terminar com uma palavra sozinha na última linha.
+     balance reparte o texto em linhas de comprimento parecido, em qualquer largura de tela.
+     Conferir com ferramentas/diagnostico/medir-texto-diferenciais.mjs. */
+  text-wrap: balance;
 }
 
 .split-line {
@@ -198,7 +202,7 @@
 /* 12/2026 (D.5): 4 cartões. O 3 (Planejamento e controle de prazos) usa a foto do antigo
    "Excelência em Resultados", a pedido da Teresa.
    19/12 (D.7): fotos novas no 1 (Mata Atlântica com curso hídrico, vista do alto) e no 4 (pegada de
-   onça na trilha). As versões -800w destas duas são um recorte EM PÉ (800 x 900, a metade central
+   onça na trilha). As versões -800w destas duas (e as -800w-v2 do 2 e do 3, 20/12) são um recorte EM PÉ (800 x 900, a metade central
    da foto), não a foto inteira reduzida: no celular o cartão mostra só a faixa do meio, e a foto
    inteira em 800 x 450 ficava ampliada quase 4 vezes e borrada. */
 .diferenciais-third .diferenciais-bg {
@@ -212,8 +216,8 @@
 /* No celular, servir as versões de 800px de largura — economiza ~70% adicional */
 @media (max-width: 800px) {
   .diferenciais-first .diferenciais-bg  { background-image: url('../assets/Mata-Atlantica-Rio-01-800w.webp'); }
-  .diferenciais-second .diferenciais-bg { background-image: url('../assets/Equipe-Multidisciplinar-01-800w.webp'); }
-  .diferenciais-third .diferenciais-bg  { background-image: url('../assets/Resultados-Sustentaveis-01-800w.webp'); }
+  .diferenciais-second .diferenciais-bg { background-image: url('../assets/Equipe-Multidisciplinar-01-800w-v2.webp'); }
+  .diferenciais-third .diferenciais-bg  { background-image: url('../assets/Resultados-Sustentaveis-01-800w-v2.webp'); }
   .diferenciais-fourth .diferenciais-bg { background-image: url('../assets/Pegadas-de-Onca-01-800w.webp'); }
 }
 
